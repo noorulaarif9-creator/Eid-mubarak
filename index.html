@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">   
+    <title>Ramadan Royale | Your Brother</title>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cinzel+Decorative:wght@400;700&family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --emerald-bright: #065f46;
+            --emerald-deep: #022c22;
+            --emerald-glow: #10b981;
+            --gold-glow: #fef08a;
+            --gold-solid: #d4af37;
+            --gold-metallic: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #fbf5b7, #aa771c);
+            --soft-white: #fffbeb;
+        }
+
+        body {
+            margin: 0; padding: 0;
+            font-family: 'Poppins', sans-serif;
+            /* Brighter, more atmospheric radial background */
+            background: radial-gradient(circle at center, var(--emerald-bright) 0%, var(--emerald-deep) 60%, #000 100%);
+            color: white; height: 100vh; overflow: hidden;
+            display: flex; justify-content: center; align-items: center;
+            perspective: 1000px;
+        }
+
+        /* --- Persistent Ramadan Moon --- */
+        .ramadan-moon {
+            position: absolute; top: 10%; left: 50%; transform: translateX(-50%);
+            width: 100px; height: 100px; background: transparent; border-radius: 50%;
+            box-shadow: -22px 12px 0 0 var(--soft-white);
+            filter: drop-shadow(0 0 40px rgba(254, 240, 138, 0.9));
+            animation: moonFloat 6s infinite ease-in-out; z-index: 5;
+        }
+        @keyframes moonFloat {
+            0%, 100% { transform: translateX(-50%) translateY(0) rotate(-5deg); }
+            50% { transform: translateX(-50%) translateY(-25px) rotate(5deg); }
+        }
+
+        /* --- Enhanced Floating Effects --- */
+        .floating-layer { position: absolute; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+        .star { 
+            position: absolute; background: white; border-radius: 50%; 
+            box-shadow: 0 0 10px #fff; animation: twinkle var(--d) infinite; 
+        }
+        .gold-dust {
+            position: absolute; background: var(--gold-glow); border-radius: 50%;
+            opacity: 0.6; animation: drift var(--d) infinite linear;
+            box-shadow: 0 0 8px var(--gold-solid);
+        }
+        
+        @keyframes twinkle { 0%, 100% { opacity: 0.3; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+        @keyframes drift {
+            0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+            20% { opacity: 0.8; }
+            100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* --- Page Layout --- */
+        .container { position: relative; width: 100%; height: 100%; z-index: 10; display: flex; justify-content: center; align-items: center; }
+        .page {
+            position: absolute; display: none; flex-direction: column; align-items: center;
+            text-align: center; width: 90%; max-width: 500px; 
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1); opacity: 0;
+        }
+        .active { display: flex; opacity: 1; transform: scale(1); }
+
+        /* --- Premium Typography --- */
+        .title-main {
+            font-family: 'Cinzel Decorative', cursive; font-size: 4.2rem; line-height: 1;
+            background: var(--gold-metallic);
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 5px 15px rgba(0,0,0,0.5)); 
+            margin-bottom: 15px; font-weight: 700;
+        }
+
+        .sub-text {
+            font-family: 'Amiri', serif; font-size: 1.4rem; color: var(--soft-white);
+            text-shadow: 0 2px 15px rgba(0,0,0,0.6); line-height: 1.6;
+        }
+
+        /* --- Premium Gold Button --- */
+        .btn-gold {
+            margin-top: 35px; padding: 18px 48px; border-radius: 50px; 
+            border: 1px solid rgba(255,255,255,0.3);
+            background: var(--gold-metallic);
+            background-size: 200% auto; color: #1a2e26; font-family: 'Poppins';
+            font-weight: 700; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 2px;
+            cursor: pointer; transition: 0.5s; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4), inset 0 0 10px rgba(255,255,255,0.5);
+        }
+        .btn-gold:hover { 
+            background-position: right center; transform: translateY(-3px);
+            box-shadow: 0 20px 45px rgba(212, 175, 55, 0.5);
+        }
+
+        /* --- Glassmorphism Letter Styling --- */
+        .letter-paper {
+            background: rgba(255, 253, 245, 0.96); 
+            backdrop-filter: blur(8px);
+            padding: 40px; border-radius: 24px; color: #064e3b;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.6), inset 0 0 20px rgba(212, 175, 55, 0.2);
+            border: 2px solid var(--gold-solid); position: relative;
+        }
+        .letter-paper::after {
+            content: "✨"; position: absolute; top: 10px; right: 15px; font-size: 1.5rem;
+        }
+
+        /* --- Hug Container --- */
+        .hug-container { position: relative; height: 130px; width: 100%; display: flex; justify-content: center; align-items: center; margin: 15px 0; }
+        .hand { position: absolute; font-size: 80px; transition: 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275); filter: drop-shadow(0 8px 15px rgba(0,0,0,0.3)); }
+        .hand-left { left: 15%; } .hand-right { right: 15%; transform: scaleX(-1); }
+        .hugging .hand-left { left: 32%; transform: rotate(-20deg) scale(1.1); }
+        .hugging .hand-right { right: 32%; transform: scaleX(-1) rotate(-20deg) scale(1.1); }
+
+        /* --- Countdown Box --- */
+        .timer-box { display: flex; gap: 15px; margin-top: 25px; }
+        .timer-unit {
+            background: rgba(255, 255, 255, 0.1); backdrop-filter: blur(12px);
+            padding: 18px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.2);
+            min-width: 70px; box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+        .timer-val { display: block; font-size: 2rem; font-weight: 700; color: var(--gold-glow); }
+        
+        @keyframes burst { 
+            0% { transform: scale(0); opacity: 1; } 
+            100% { transform: scale(3) translateY(-80px); opacity: 0; } 
+        }
+    </style>
+</head>
+<body onload="init()">
+
+    <div class="floating-layer" id="fx-layer"></div>
+    <div class="ramadan-moon"></div>
+
+    <div class="container">
+        <div id="p1" class="page active">
+            <h1 class="title-main">2026<br>Ramadan</h1>
+            <p class="sub-text">
+                A month of mercy where the soul finds its peace,<br>
+                A journey of faith where the blessings never cease.
+            </p>
+            <button class="btn-gold" onclick="go(2)">Open Blessings</button>
+        </div>
+
+        <div id="p2" class="page">
+            <h2 style="font-family: 'Amiri'; font-size: 2.8rem; margin-bottom: 0; color: var(--gold-glow);">Eid Warmth</h2>
+            <div class="hug-container" id="hugZone">
+                <div class="hand hand-left">🤝</div>
+                <div class="hand hand-right">🤝</div>
+            </div>
+            <div id="buddy-text" style="font-family: 'Cinzel Decorative'; color: var(--gold-glow); font-size: 1.8rem; opacity: 0; transition: 0.5s; font-weight:bold;">✨ Eid Mubarak Buddy! ✨</div>
+            <button class="btn-gold" onclick="toggleHug()">Give a Hug</button>
+            <button style="background:none; border:none; color:rgba(255,255,255,0.8); margin-top:20px; cursor:pointer; font-size: 1rem; text-decoration: underline;" onclick="go(3)">Read My Dua →</button>
+        </div>
+
+        <div id="p3" class="page">
+            <div class="letter-paper">
+                <h3 style="font-family: 'Amiri'; font-size: 2.2rem; margin: 0; color: #064e3b; font-weight:700;">Eid Mubarak, My Dear Soul</h3>
+                <p style="line-height: 1.7; font-family: 'Amiri'; font-size: 1.25rem; text-align: center; margin: 20px 0;">
+                    As the 2026 Ramadan leaves our hearts full,<br>
+                    I pray that Allah accepts every fast and every tear.<br><br>
+                    <strong style="color:#b8860b">My Dua for you:</strong><br>
+                    May He grant you <em>Afiyah</em> in this life and the next,<br>
+                    Illuminate your path with <em>Noor</em> and guidance,<br>
+                    And bless your home with <em>Barakah</em> that never ends.<br><br>
+                    You are a light in my life, and I am grateful for you.
+                </p>
+                <p style="text-align: right; font-weight: bold; margin-top: 15px; color: #b8860b; font-size: 1.1rem;">— Your Brother</p>
+            </div>
+            <button class="btn-gold" onclick="go(4)">Look to the Future</button>
+        </div>
+
+        <div id="p4" class="page">
+            <h2 style="color: var(--gold-glow); font-family: 'Cinzel Decorative'; font-size: 2rem; margin-bottom: 10px;">2026 Ramadan has passed.</h2>
+            <p style="opacity: 0.9; font-size: 1.1rem;">Let us wait with hope for the blessings of <strong>2027</strong>.</p>
+            <div class="timer-box">
+                <div class="timer-unit"><span class="timer-val" id="d">00</span><small>Days</small></div>
+                <div class="timer-unit"><span class="timer-val" id="h">00</span><small>Hrs</small></div>
+                <div class="timer-unit"><span class="timer-val" id="m">00</span><small>Min</small></div>
+                <div class="timer-unit"><span class="timer-val" id="s">00</span><small>Sec</small></div>
+            </div>
+            <button class="btn-gold" onclick="go(1)">Revisit the Light</button>
+        </div>
+    </div>
+
+    <script>
+        function init() {
+            const fx = document.getElementById('fx-layer');
+            // Premium Twinkling Stars
+            for (let i = 0; i < 80; i++) {
+                let s = document.createElement('div');
+                s.className = 'star';
+                let size = Math.random() * 3 + 1;
+                s.style.width = s.style.height = size + 'px';
+                s.style.left = Math.random() * 100 + 'vw';
+                s.style.top = Math.random() * 100 + 'vh';
+                s.style.setProperty('--d', (Math.random() * 3 + 2) + 's');
+                fx.appendChild(s);
+            }
+            // Dense Gold Shimmer Dust
+            for (let i = 0; i < 25; i++) {
+                let d = document.createElement('div');
+                d.className = 'gold-dust';
+                d.style.width = d.style.height = (Math.random() * 5 + 2) + 'px';
+                d.style.left = Math.random() * 100 + 'vw';
+                d.style.top = (Math.random() * 50 + 100) + "vh"; // Start below screen
+                d.style.setProperty('--d', (Math.random() * 8 + 8) + 's');
+                d.style.animationDelay = Math.random() * 5 + "s";
+                fx.appendChild(d);
+            }
+        }
+
+        function go(n) {
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(p => { 
+                p.style.opacity = '0'; 
+                p.style.transform = 'scale(0.9) translateY(20px)';
+            });
+            setTimeout(() => {
+                pages.forEach(p => p.style.display = 'none');
+                const next = document.getElementById('p' + n);
+                next.style.display = 'flex';
+                setTimeout(() => {
+                    next.style.opacity = '1';
+                    next.style.transform = 'scale(1) translateY(0)';
+                }, 100);
+            }, 500);
+        }
+
+        function toggleHug() {
+            const zone = document.getElementById('hugZone');
+            const txt = document.getElementById('buddy-text');
+            zone.classList.toggle('hugging');
+            if(zone.classList.contains('hugging')) {
+                txt.style.opacity = "1";
+                txt.style.transform = "scale(1.1)";
+                // Heart burst effect
+                for(let i=0; i<3; i++) {
+                    const h = document.createElement('div');
+                    h.innerHTML = "❤️"; 
+                    h.style.cssText = `position:absolute; font-size: ${40 + Math.random()*20}px; animation: burst 1s forwards; z-index: 20; left: ${45 + (Math.random()*10)}%`;
+                    zone.appendChild(h);
+                    setTimeout(() => h.remove(), 1000);
+                }
+            } else {
+                txt.style.opacity = "0";
+                txt.style.transform = "scale(0.8)";
+            }
+        }
+
+        // Target: Ramadan 2027 (Approximate start date March 9)
+        const target = new Date("March 9, 2027 00:00:00").getTime();
+        setInterval(() => {
+            const now = new Date().getTime();
+            const gap = target - now;
+            if (document.getElementById('d')) {
+                document.getElementById('d').innerText = Math.max(0, Math.floor(gap / (1000 * 60 * 60 * 24)));
+                document.getElementById('h').innerText = Math.max(0, Math.floor((gap % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)));
+                document.getElementById('m').innerText = Math.max(0, Math.floor((gap % (1000 * 60 * 60)) / (1000 * 60)));
+                document.getElementById('s').innerText = Math.max(0, Math.floor((gap % (1000 * 60)) / 1000));
+            }
+        }, 1000);
+    </script>
+</body>
+</html>  
